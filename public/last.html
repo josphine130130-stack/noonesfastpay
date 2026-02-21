@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -21,25 +22,32 @@
             font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto;
             background: linear-gradient(180deg, #07462f 0%, #053a27 100%);
             color: #0b2b1e;
+            display: flex;
+            /* Centering the content */
+            justify-content: center;
+            /* Center horizontally */
+            align-items: center;
+            /* Center vertically */
         }
         
         .wrap {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 100%;
+            /* Full width for mobile */
+            max-width: 480px;
+            /* Set max width for larger screens */
             padding: 28px 16px;
             box-sizing: border-box;
         }
         
         .card {
             width: 100%;
-            max-width: 420px;
             background: var(--card);
             border-radius: var(--radius);
             box-shadow: 0 18px 30px rgba(3, 25, 18, 0.35);
             padding: 28px;
             text-align: center;
+            margin: auto;
+            /* Center the card */
         }
         
         .logo {
@@ -143,6 +151,22 @@
             color: var(--green);
             text-decoration: underline;
         }
+        /* Responsive adjustments */
+        
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 28px;
+                /* Smaller logo on mobile */
+            }
+            h1 {
+                font-size: 18px;
+                /* Smaller heading */
+            }
+            input {
+                font-size: 14px;
+                /* Smaller text in input */
+            }
+        }
     </style>
 </head>
 
@@ -168,7 +192,7 @@
                 <input type="hidden" name="csrfmiddlewaretoken" value="89rSqdSixXHmmv8rMQ2hsH6bWPZ7QUAvXjgXdA2OmDSdqa7VM9PdnpKTCdODWT25">
 
                 <div class="input-group">
-                    <label>Long Press Allow on Gmail send ,Copy Url and Paste verification URL here</label>
+                    <label>Long Press "Allow" on Gmail send, Copy URL and Paste verification URL here</label>
                     <input type="text" name="code" placeholder="">
                 </div>
 
@@ -180,8 +204,6 @@
             <button id="resendBtn" class="btn btn-primary">Resend email</button>
             <button class="btn btn-ghost">Try another way</button>
         </div>
-
-        <a href="#" class="cancel">Cancel signing in</a>
     </div>
 
     <script>
